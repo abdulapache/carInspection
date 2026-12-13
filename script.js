@@ -7,17 +7,17 @@ const pricingPlans = {
     cars: 1,
     price: "$6.50"
   },
-  bundle: {
-    title: "Two Car Bundle - $10",
+  two: {
+    title: "Two Car Inspection - $10",
     desc: "Get 2 complete VIN reports with full accident history, ownership data, and all checks. Best value - save $3!",
     cars: 2,
     price: "$10"
   },
-  deal: {
-    title: "2 Cars + 1 Free - $10",
-    desc: "Get 3 complete VIN reports for just $10! Full accident history, ownership data, theft/lien checks for all 3. Maximum savings!",
+  premium: {
+    title: "Premium Package - $15",
+    desc: "Get 3 complete VIN reports for just $15! Full accident history, ownership data, theft/lien checks for all 3. Maximum savings!",
     cars: 3,
-    price: "$10"
+    price: "$15"
   }
 };
 
@@ -153,6 +153,7 @@ function selectPricing(plan) {
   // Update payment details
   const planData = pricingPlans[plan];
   document.getElementById("payment-amount").textContent = planData.price;
+  document.getElementById("selected-plan-title").textContent = planData.title;
   
   // Static QR code (no longer dynamically generated)
   
