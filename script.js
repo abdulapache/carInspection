@@ -14,10 +14,10 @@ const pricingPlans = {
     price: "$10"
   },
   premium: {
-    title: "Premium Package - $15",
-    desc: "Get 3 complete VIN reports for just $15! Full accident history, ownership data, theft/lien checks for all 3. Maximum savings!",
+    title: "Premium Package - $12",
+    desc: "Get 3 complete VIN reports for just $12! Full accident history, ownership data, theft/lien checks for all 3. Maximum savings!",
     cars: 3,
-    price: "$15"
+    price: "$12"
   }
 };
 
