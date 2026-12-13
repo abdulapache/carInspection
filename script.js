@@ -22,7 +22,7 @@ const pricingPlans = {
 };
 
 let currentPlan = "single";
-const whatsappNumber = "03025738783"; // Your WhatsApp number
+const whatsappNumber = "03122817816"; // Your WhatsApp number
 const ibanNumber = "PK94UNIL0109000420546865";
 const bankName = "UBL";
 const ownerName = "Danish Kaleem";

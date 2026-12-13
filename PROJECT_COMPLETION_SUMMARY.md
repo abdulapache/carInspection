@@ -400,7 +400,7 @@ Find in multiple files:
 - about.html (5 places)
 - script.js (1 place)
 
-Replace: `03025738783`
+Replace: `+92 3122817816`
 With: `YOUR_COUNTRY_CODE_AND_NUMBER`
 
 #### 2. Update Bank Details
