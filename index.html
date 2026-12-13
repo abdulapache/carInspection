@@ -1,53 +1,397 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>UK & USA Car History Report in 20-30 Minutes | AutoTrust Inspect</title>
-    <meta
-      name="description"
-      content="Get your UK and USA car history report in 20-30 minutes. Pay by bank transfer, scan QR code, and send payment screenshot with VIN on WhatsApp. Full PDF report delivered fast."
-    />
-    <meta
-      name="keywords"
-      content="UK car history report, USA VIN report, 20 minute car report, 30 minute vehicle report, PDF car history report, WhatsApp VIN check"
-    />
-    <meta name="robots" content="index, follow" />
-    <meta name="author" content="AutoTrust Inspect" />
-    <link rel="canonical" href="https://autotrustinspect.com/" />
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:title"
-      content="UK & USA Car History Report in 20-30 Minutes"
-    />
-    <meta
-      property="og:description"
-      content="Send VIN + payment screenshot on WhatsApp and get complete PDF car history report quickly."
-    />
-    <meta property="og:url" content="https://autotrustinspect.com/" />
-    <meta
-      property="og:image"
-      content="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1400&q=80"
-    />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="UK & USA Car History Report in 20-30 Minutes"
-    />
-    <meta
-      name="twitter:description"
-      content="Fast VIN-based PDF report. Pay, send screenshot on WhatsApp, and receive complete report."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="bg-glow bg-glow-1"></div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoTrust Inspect - Professional Car Inspection Service</title>
+    <meta name="description" content="Professional car inspection service with 100+ inspections completed and 100% customer satisfaction. Quick, reliable, and affordable.">
+    <meta name="keywords" content="car inspection, vehicle inspection, VIN report, pre-purchase inspection">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>🚗 AutoTrust Inspect</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Professional Car Inspection Service</h1>
+                <p>Quick, Reliable, and Affordable Vehicle Inspections</p>
+                
+                <!-- Order Now Button -->
+                <button class="btn btn-primary btn-large" onclick="scrollToPlans()">Order Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2>Why Choose AutoTrust Inspect?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">✓</div>
+                    <h3>100+ Inspections</h3>
+                    <p>Successfully completed over 100 professional car inspections</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⭐</div>
+                    <h3>100% Customer Satisfaction</h3>
+                    <p>Dedicated to providing exceptional service to every client</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Quick Results</h3>
+                    <p>Detailed inspection reports delivered within 24 hours</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Affordable Pricing</h3>
+                    <p>Competitive rates starting from just $6.50 per inspection</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure & Professional</h3>
+                    <p>Licensed inspectors with 100% data confidentiality</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Easy Process</h3>
+                    <p>Simple online ordering with WhatsApp support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Submit Your Vehicle Info</h3>
+                    <p>Enter your VIN number and vehicle details below</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Make Payment</h3>
+                    <p>Scan QR code or transfer to our bank account</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Get Your Report</h3>
+                    <p>Receive detailed inspection report via email within 24 hours</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <h2>Simple & Transparent Pricing</h2>
+            <div class="pricing-cards">
+                <div class="price-card">
+                    <h3>Single Car Inspection</h3>
+                    <div class="price">
+                        <span class="currency" id="currency-1">$</span>
+                        <span class="amount" id="amount-1">6.50</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>✓ Complete vehicle inspection</li>
+                        <li>✓ Detailed report</li>
+                        <li>✓ Photos included</li>
+                        <li>✓ 24-hour delivery</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="selectPricing('single')">Select Plan</button>
+                </div>
+
+                <div class="price-card featured">
+                    <span class="badge">POPULAR</span>
+                    <h3>Two Car Inspection</h3>
+                    <div class="price">
+                        <span class="currency" id="currency-2">$</span>
+                        <span class="amount" id="amount-2">10.00</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>✓ Two vehicle inspections</li>
+                        <li>✓ Detailed reports</li>
+                        <li>✓ Photos included</li>
+                        <li>✓ Priority delivery</li>
+                        <li>✓ One free inspection</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="selectPricing('two')">Select Plan</button>
+                </div>
+
+                <div class="price-card">
+                    <h3>Premium Package</h3>
+                    <div class="price">
+                        <span class="currency" id="currency-3">$</span>
+                        <span class="amount" id="amount-3">15.00</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>✓ Three vehicle inspections</li>
+                        <li>✓ Comprehensive reports</li>
+                        <li>✓ Video walkthrough</li>
+                        <li>✓ Expert consultation</li>
+                        <li>✓ Lifetime updates</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="selectPricing('premium')">Select Plan</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Section (After Plan Selection) -->
+    <section id="payment-section" class="payment-section" style="display:none;">
+        <div class="container">
+            <h2>Payment Details</h2>
+            
+            <div class="payment-container">
+                <div class="payment-method">
+                    <h3>🔖 Scan QR Code to Pay</h3>
+                    <div id="qr-code-container" class="qr-container">
+                        <img id="qr-code-image" src="qr-code.png" alt="UBL Bank Payment QR Code" style="max-width: 300px;">
+                    </div>
+                    <p>Scan this QR code with your phone camera to pay</p>
+                </div>
+
+                <div class="payment-method">
+                    <h3>💳 Bank Transfer Details</h3>
+                    <div id="bank-details" class="bank-info">
+                        <p><strong>Account Holder:</strong> Danish Kaleem</p>
+                        <p><strong>Bank Name:</strong> UBL</p>
+                        <p><strong>IBAN:</strong> PK94UNIL0109000420546865</p>
+                        <p><strong>Amount:</strong> <span id="payment-amount">$6.50</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="payment-instructions">
+                <h3>✅ After Payment:</h3>
+                <ol>
+                    <li>Take a screenshot of your payment confirmation</li>
+                    <li>Enter your VIN number below</li>
+                    <li>Send both via WhatsApp</li>
+                    <li>Report delivered within 24 hours</li>
+                </ol>
+            </div>
+
+            <!-- VIN Input -->
+            <div class="vin-section">
+                <label for="vin-input"><strong>📝 Enter Your VIN Number:</strong></label>
+                <input type="text" id="vin-input" class="vin-input" placeholder="Enter VIN number" required>
+            </div>
+
+            <div class="whatsapp-contact">
+                <a id="whatsapp-link" href="#" class="btn btn-success btn-large" target="_blank">
+                    💬 I've Paid - Send Via WhatsApp
+                </a>
+            </div>
+
+            <button class="btn btn-secondary" onclick="goBackToPlans()">Back to Plans</button>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        What is included in the inspection report?
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Our comprehensive inspection includes: engine condition, transmission, brakes, suspension, electrical systems, interior/exterior condition, mileage verification, accident history check, and high-resolution photos of key areas.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        How long does the inspection take?
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Inspection typically takes 45-60 minutes. The detailed report is prepared and delivered within 24 hours of payment confirmation.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        What is a VIN number and why do you need it?
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>VIN (Vehicle Identification Number) is a unique 17-character code for every vehicle. It helps us verify the vehicle's history, specifications, and prevents fraud. For UK vehicles, we accept registration numbers as an alternative.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        What if I'm not satisfied with the inspection?
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We offer a 100% satisfaction guarantee. If you're not satisfied with our inspection within 7 days, we'll provide a full refund or redo the inspection at no extra cost.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        How do I pay for the inspection?
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We accept multiple payment methods: QR code (via UPI/PhonePe/PayTM), bank transfer, and credit/debit cards. Payment is processed instantly and securely.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Can I request a re-inspection?
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, re-inspections are available at a discounted rate. Contact us via WhatsApp to request a re-inspection or clarification on any part of your report.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Is my personal information secure?
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Absolutely. We use industry-standard encryption and comply with data protection regulations. Your personal data is never shared with third parties without your consent.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Do you offer inspection certificates?
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, all inspections include a digitally signed certificate that can be used for resale purposes or insurance claims. Additional certified copies can be requested.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About AutoTrust Inspect</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Who We Are</h3>
+                    <p>AutoTrust Inspect is a leading professional car inspection service operating in the USA and UK. With over 100 successful inspections completed and 100% customer satisfaction, we've built our reputation on reliability, professionalism, and transparency.</p>
+                    
+                    <h3>Our Mission</h3>
+                    <p>To provide affordable, quick, and reliable vehicle inspection services to help buyers make informed decisions. We believe that transparency in vehicle condition assessment builds trust in the automotive market.</p>
+                    
+                    <h3>Why Choose Us?</h3>
+                    <ul class="about-list">
+                        <li><strong>100+ Inspections Completed:</strong> Trusted by hundreds of satisfied customers</li>
+                        <li><strong>100% Customer Satisfaction:</strong> Dedicated to exceeding expectations</li>
+                        <li><strong>Quick Turnaround:</strong> Reports delivered within 24 hours</li>
+                        <li><strong>Affordable Pricing:</strong> Starting at just $6.50</li>
+                        <li><strong>Professional Inspectors:</strong> Certified and experienced</li>
+                        <li><strong>Secure & Confidential:</strong> Your data is always protected</li>
+                        <li><strong>Easy Payment Options:</strong> QR code, bank transfer, or card</li>
+                        <li><strong>Multi-Country Support:</strong> USA (VIN) and UK (Registration)</li>
+                    </ul>
+
+                    <h3>Our Team</h3>
+                    <p>Our team consists of certified automotive inspectors with years of experience in vehicle assessment. Each inspector undergoes rigorous training to ensure consistency and accuracy in every inspection.</p>
+
+                    <h3>Quality Assurance</h3>
+                    <p>Every inspection follows a standardized checklist covering 100+ points, including mechanical systems, safety features, interior/exterior condition, and documentation verification. Quality control checks ensure accuracy before report delivery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p><strong>Email:</strong> support@autotrustinspect.com</p>
+                    <p><strong>WhatsApp:</strong> +1 (555) 123-4567</p>
+                    <p><strong>Hours:</strong> Monday - Friday, 9AM - 6PM EST</p>
+                    <p><strong>Response Time:</strong> Usually within 2 hours</p>
+                </div>
+                <div class="contact-form">
+                    <h3>Send us a Message</h3>
+                    <form id="contactForm">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <textarea placeholder="Your Message" rows="5" required></textarea>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>AutoTrust Inspect</h4>
+                    <p>Professional car inspection service for USA and UK</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="terms.html">Terms & Conditions</a></li>
+                        <li><a href="refund.html">Refund Policy</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AutoTrust Inspect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
     <div class="bg-glow bg-glow-2"></div>
     <div class="grid-overlay"></div>
 
@@ -56,6 +400,7 @@
         <a class="logo" href="#home">AutoTrust<span>Inspect</span></a>
         <nav class="menu">
           <a href="#home">Home</a>
+          <a href="about.html">About Us</a>
           <a href="#gallery">Gallery</a>
           <a href="#report">Report</a>
           <a href="#reviews">Reviews</a>
@@ -64,7 +409,7 @@
         </nav>
         <a
           class="call-btn"
-          href="https://wa.me/12025550188?text=Hi%20I%20need%20UK%20or%20USA%20car%20history%20report.%20My%20VIN%20is%3A"
+          href="https://wa.me/03025738783?text=Hi%20I%20need%20UK%20or%20USA%20car%20history%20report.%20My%20VIN%20is%3A"
           target="_blank"
           rel="noopener noreferrer"
           >WhatsApp Now</a
@@ -84,7 +429,7 @@
           <div class="cta-row">
             <a
               class="btn primary"
-              href="https://wa.me/12025550188?text=Hi%20I%20want%20a%20car%20history%20report.%20VIN%3A"
+              href="https://wa.me/03025738783?text=Hi%20I%20want%20a%20car%20history%20report.%20VIN%3A"
               target="_blank"
               rel="noopener noreferrer"
               >Send VIN on WhatsApp</a
@@ -247,6 +592,131 @@
         </div>
       </section>
 
+      <section class="section container">
+        <div class="section-heading reveal-on-scroll">
+          <p class="badge">Transparent Pricing</p>
+          <h2>Simple & Affordable Inspection Pricing</h2>
+        </div>
+        <div class="pricing-grid">
+          <article class="pricing-card reveal-on-scroll">
+            <h3>🚗 Single Car</h3>
+            <div class="price">$6.50</div>
+            <p class="price-desc">1 Vehicle Report</p>
+            <ul class="price-features">
+              <li>✓ Complete VIN report</li>
+              <li>✓ Accident history</li>
+              <li>✓ Ownership & mileage</li>
+              <li>✓ Theft/lien check</li>
+              <li>✓ 20-30 min delivery</li>
+            </ul>
+            <button class="btn primary" onclick="openPricingModal('single')">Order Now</button>
+          </article>
+
+          <article class="pricing-card popular reveal-on-scroll">
+            <div class="popular-badge">BEST VALUE</div>
+            <h3>🚙 Two Cars</h3>
+            <div class="price">$10</div>
+            <p class="price-desc">Save $3</p>
+            <ul class="price-features">
+              <li>✓ 2 Complete reports</li>
+              <li>✓ Full accident history</li>
+              <li>✓ Ownership & mileage</li>
+              <li>✓ Theft/lien check</li>
+              <li>✓ 20-30 min delivery</li>
+            </ul>
+            <button class="btn primary" onclick="openPricingModal('bundle')">Order Now</button>
+          </article>
+
+          <article class="pricing-card premium reveal-on-scroll">
+            <div class="popular-badge">🎁 FREE CAR</div>
+            <h3>🚗🚗 2+1 Free</h3>
+            <div class="price">$10</div>
+            <p class="price-desc">Save $9.50!</p>
+            <ul class="price-features">
+              <li>✓ 3 Complete reports</li>
+              <li>✓ Full accident history</li>
+              <li>✓ Ownership & mileage</li>
+              <li>✓ Theft/lien check</li>
+              <li>✓ 20-30 min delivery</li>
+            </ul>
+            <button class="btn primary" onclick="openPricingModal('deal')">Order Now</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Payment Modal -->
+      <div id="pricingModal" class="modal">
+        <div class="modal-content">
+          <span class="close" onclick="closePricingModal()">&times;</span>
+          
+          <h2 id="modalTitle">Order Your Inspection</h2>
+          <p id="modalDesc" class="modal-desc"></p>
+          
+          <!-- Tab Navigation -->
+          <div class="modal-tabs">
+            <button class="tab-btn active" onclick="switchTab('bank')">Bank Transfer</button>
+            <button class="tab-btn" onclick="switchTab('qr')">QR Code Payment</button>
+          </div>
+
+          <!-- Bank Details Tab -->
+          <div id="bank-tab" class="tab-content active">
+            <div class="bank-details-grid">
+              <div class="bank-box">
+                <h3>🇬🇧 UK Bank Details</h3>
+                <p><strong>Account Name:</strong> AutoTrust Inspect Ltd</p>
+                <p><strong>Sort Code:</strong> 04-00-04</p>
+                <p><strong>Account Number:</strong> 12345678</p>
+                <p><strong>IBAN:</strong> GB82 WEST 1234 5698 7654 32</p>
+                <button class="btn secondary" onclick="copyToClipboard('UK')">Copy Details</button>
+              </div>
+              <div class="bank-box">
+                <h3>🇺🇸 USA Bank Details</h3>
+                <p><strong>Account Name:</strong> AutoTrust Inspect LLC</p>
+                <p><strong>Routing Number:</strong> 021000021</p>
+                <p><strong>Account Number:</strong> 9876543210</p>
+                <p><strong>Bank:</strong> Chase Bank (JPMC)</p>
+                <button class="btn secondary" onclick="copyToClipboard('USA')">Copy Details</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- QR Code Tab -->
+          <div id="qr-tab" class="tab-content">
+            <div class="qr-container">
+              <img id="qrCode" src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fwa.me%2F03025738783%3Ftext%3DHi%2520I%2520need%2520UK%252FUSA%2520car%2520history%2520report%252E%2520VIN%253A" alt="WhatsApp QR Code" />
+              <p class="qr-text">Scan to start WhatsApp chat with us</p>
+            </div>
+          </div>
+
+          <!-- Payment Steps -->
+          <div class="payment-steps">
+            <h3>📋 Payment Steps:</h3>
+            <ol>
+              <li><strong>Copy bank details</strong> from above or scan QR code</li>
+              <li><strong>Make payment</strong> using your preferred method</li>
+              <li><strong>Take screenshot</strong> of payment confirmation</li>
+              <li><strong>Send on WhatsApp:</strong> Screenshot + VIN numbers</li>
+              <li><strong>Get reports</strong> in 20-30 minutes via WhatsApp</li>
+            </ol>
+          </div>
+
+          <!-- VIN Input -->
+          <div class="vin-input-section">
+            <h3>📝 Your VINs:</h3>
+            <input type="text" id="vinInput" class="vin-input" placeholder="Enter VIN number(s)" />
+            <small>You can enter multiple VINs separated by commas</small>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="modal-actions">
+            <button class="btn primary" onclick="sendToWhatsApp()">
+              ✓ Payment Done - Send on WhatsApp
+            </button>
+            <button class="btn ghost" onclick="closePricingModal()">Cancel</button>
+          </div>
+        </div>
+      </div>
+
       <section id="payment" class="section container">
         <div class="section-heading reveal-on-scroll">
           <p class="badge">Payment</p>
@@ -270,7 +740,7 @@
           <article class="contact-box reveal-on-scroll qr-box">
             <h3>Scan QR to Start WhatsApp</h3>
             <img
-              src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=https%3A%2F%2Fwa.me%2F12025550188%3Ftext%3DHi%2520I%2520need%2520UK%252FUSA%2520car%2520history%2520report%252E%2520VIN%253A"
+              src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=https%3A%2F%2Fwa.me%2F03025738783%3Ftext%3DHi%2520I%2520need%2520UK%252FUSA%2520car%2520history%2520report%252E%2520VIN%253A"
               alt="WhatsApp payment and VIN submission QR code"
             />
             <p class="form-note">
@@ -278,7 +748,7 @@
             </p>
             <a
               class="btn primary"
-              href="https://wa.me/12025550188?text=Payment%20done.%20My%20VIN%20is%3A"
+              href="https://wa.me/03025738783?text=Payment%20done.%20My%20VIN%20is%3A"
               target="_blank"
               rel="noopener noreferrer"
               >I Have Paid - Send VIN</a
@@ -346,6 +816,7 @@
         <div>
           <h4>Quick Navigation</h4>
           <a href="#home">Home</a>
+          <a href="about.html">About Us</a>
           <a href="#report">Report Includes</a>
           <a href="#payment">Payment</a>
         </div>
