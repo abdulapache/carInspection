@@ -1,3 +1,118 @@
+// ========== CAROUSEL FUNCTIONS ==========
+let currentSlideIndex = 1;
+
+function changeSlide(n) {
+  showSlides(currentSlideIndex += n);
+}
+
+function currentSlide(n) {
+  showSlides(currentSlideIndex = n);
+}
+
+function showSlides(n) {
+  const slides = document.getElementsByClassName("carousel-slide");
+  const dots = document.getElementsByClassName("dot");
+  
+  if (n > slides.length) { currentSlideIndex = 1; }
+  if (n < 1) { currentSlideIndex = slides.length; }
+  
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].classList.remove("show");
+  }
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].classList.remove("active");
+  }
+  
+  slides[currentSlideIndex - 1].classList.add("show");
+  dots[currentSlideIndex - 1].classList.add("active");
+}
+
+// Auto-rotate carousel every 5 seconds
+let carouselTimer = setInterval(() => {
+  changeSlide(1);
+}, 5000);
+
+// Initialize carousel on page load
+document.addEventListener('DOMContentLoaded', function() {
+  showSlides(currentSlideIndex);
+});
+
+// ========== SAFEPAY INTEGRATION ==========
+// Keys should be loaded from environment variables in production
+const SAFEPAY_PUBLIC_KEY = window.SAFEPAY_PUBLIC_KEY || "sec_c1427cd6-ebfe-495d-93c9-aa8290d81538";
+
+function initializeSafePayButton(amount, planName) {
+  const container = document.getElementById("safepay-button-container");
+  container.innerHTML = ""; // Clear existing button
+  
+  if (typeof Safepay === 'undefined') {
+    console.error('SafePay script not loaded');
+    container.innerHTML = '<p style="color: red;">Payment system loading... please refresh</p>';
+    return;
+  }
+
+  const safepay = new Safepay(SAFEPAY_PUBLIC_KEY);
+  
+  const paymentElement = safepay.createPaymentElement();
+  
+  // Create checkout form
+  const form = document.createElement('form');
+  form.id = 'safepay-form';
+  form.style.display = 'flex';
+  form.style.flexDirection = 'column';
+  form.style.gap = '1rem';
+  
+  const paymentDiv = document.createElement('div');
+  paymentDiv.appendChild(paymentElement);
+  form.appendChild(paymentDiv);
+  
+  const submitBtn = document.createElement('button');
+  submitBtn.type = 'button';
+  submitBtn.className = 'btn btn-primary btn-large';
+  submitBtn.style.width = '100%';
+  submitBtn.textContent = `Pay ${amount} with SafePay`;
+  submitBtn.onclick = (e) => handleSafePaySubmit(e, safepay, amount, planName);
+  form.appendChild(submitBtn);
+  
+  container.appendChild(form);
+}
+
+function handleSafePaySubmit(e, safepay, amount, planName) {
+  e.preventDefault();
+  
+  const vin = document.getElementById("vin-input").value.trim();
+  if (!vin) {
+    alert("Please enter your VIN number");
+    return;
+  }
+
+  // Create payment request
+  const paymentRequest = {
+    amount: parseInt(amount.replace('$', '')) * 100, // Convert to cents
+    currency: 'USD',
+    description: `${planName} - VIN: ${vin}`,
+    metadata: {
+      vin: vin,
+      plan: planName
+    },
+    return_url: window.location.origin + '/success',
+    cancel_url: window.location.href
+  };
+
+  safepay.createPayment(paymentRequest).then(result => {
+    if (result.status === 'success') {
+      alert('Payment successful! Check your email for confirmation.');
+      goBackToPlans();
+      document.getElementById("vin-input").value = "";
+    } else {
+      alert('Payment failed. Please try again.');
+    }
+  }).catch(error => {
+    console.error('Payment error:', error);
+    alert('An error occurred. Please try again.');
+  });
+}
+
 // ========== PRICING MODAL FUNCTIONS ==========
 
 const pricingPlans = {
@@ -154,8 +269,12 @@ function selectPricing(plan) {
   const planData = pricingPlans[plan];
   document.getElementById("payment-amount").textContent = planData.price;
   document.getElementById("selected-plan-title").textContent = planData.title;
+  document.getElementById("safepay-amount").textContent = planData.price;
   
-  // Static QR code (no longer dynamically generated)
+  // Initialize SafePay button
+  setTimeout(() => {
+    initializeSafePayButton(planData.price, planData.title.split(" - ")[0]);
+  }, 500);
   
   // Setup WhatsApp link on button click
   document.getElementById("whatsapp-link").onclick = function(e) {

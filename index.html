@@ -37,6 +37,57 @@
         </div>
     </nav>
 
+    <!-- Image Carousel -->
+    <section class="carousel-section">
+        <div class="carousel-container">
+            <div class="carousel">
+                <div class="carousel-slide fade">
+                    <img src="https://images.unsplash.com/photo-1552820728-8ac41f1ce891?w=1200&h=400&fit=crop" alt="Professional car inspection" class="carousel-image">
+                    <div class="carousel-caption">
+                        <h3>Professional Car Inspection</h3>
+                        <p>Comprehensive vehicle assessment with expert analysis</p>
+                    </div>
+                </div>
+
+                <div class="carousel-slide fade">
+                    <img src="https://images.unsplash.com/photo-1486262715619-3417ca6ef29f?w=1200&h=400&fit=crop" alt="Quick and reliable service" class="carousel-image">
+                    <div class="carousel-caption">
+                        <h3>Quick & Reliable Service</h3>
+                        <p>Results delivered in 20-30 minutes</p>
+                    </div>
+                </div>
+
+                <div class="carousel-slide fade">
+                    <img src="https://images.unsplash.com/photo-1486311338996-ba00fad141d4?w=1200&h=400&fit=crop" alt="Trusted by hundreds" class="carousel-image">
+                    <div class="carousel-caption">
+                        <h3>100% Customer Satisfaction</h3>
+                        <p>Trusted by over 100+ satisfied customers</p>
+                    </div>
+                </div>
+
+                <div class="carousel-slide fade">
+                    <img src="https://images.unsplash.com/photo-1517457373614-b7152f800fd1?w=1200&h=400&fit=crop" alt="Affordable pricing" class="carousel-image">
+                    <div class="carousel-caption">
+                        <h3>Affordable Pricing</h3>
+                        <p>Starting from just $6.50 per inspection</p>
+                    </div>
+                </div>
+
+                <!-- Carousel Controls -->
+                <a class="carousel-prev" onclick="changeSlide(-1)">❮</a>
+                <a class="carousel-next" onclick="changeSlide(1)">❯</a>
+            </div>
+
+            <!-- Carousel Dots -->
+            <div class="carousel-dots">
+                <span class="dot" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+                <span class="dot" onclick="currentSlide(3)"></span>
+                <span class="dot" onclick="currentSlide(4)"></span>
+            </div>
+        </div>
+    </section>
+
     <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="container">
@@ -75,11 +126,7 @@
                     <h3>Affordable Pricing</h3>
                     <p>Competitive rates starting from just $6.50 per inspection</p>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🔒</div>
-                    <h3>Secure & Professional</h3>
-                    <p>Licensed inspectors with 100% data confidentiality</p>
-                </div>
+               
                 <div class="feature-card">
                     <div class="feature-icon">📱</div>
                     <h3>Easy Process</h3>
@@ -179,22 +226,36 @@
             </div>
             
             <div class="payment-container">
+                <!-- SafePay Payment Option -->
                 <div class="payment-method">
-                    <h3>🔖 Scan QR Code to Pay</h3>
-                    <div id="qr-code-container" class="qr-container">
-                        <img id="qr-code-image" src="qr-code.png" alt="UBL Bank Payment QR Code" style="max-width: 300px;">
+                    <h3>💳 Secure Payment with SafePay</h3>
+                    <div id="safepay-container" class="safepay-container">
+                        <p>Amount: <span id="safepay-amount">$6.50</span></p>
+                        <div id="safepay-button-container" style="margin: 1.5rem 0;">
+                            <!-- SafePay button will be inserted here -->
+                        </div>
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 1rem;">
+                            ✓ Secure payment processing<br>
+                            ✓ Fast and reliable<br>
+                            ✓ No hidden fees
+                        </p>
                     </div>
-                    <p>Scan this QR code with your phone camera to pay</p>
                 </div>
 
                 <div class="payment-method">
-                    <h3>💳 Bank Transfer Details</h3>
+                    <h3>💳 Bank Transfer Details (Alternative)</h3>
                     <div id="bank-details" class="bank-info">
                         <p><strong>Account Holder:</strong> Danish Kaleem</p>
                         <p><strong>Bank Name:</strong> UBL</p>
                         <p><strong>IBAN:</strong> PK94UNIL0109000420546865</p>
                         <p><strong>Amount:</strong> <span id="payment-amount">$6.50</span></p>
                     </div>
+                    <details style="margin-top: 1rem;">
+                        <summary style="cursor: pointer; color: #2563EB; font-weight: 600;">📱 Show QR Code</summary>
+                        <div id="qr-code-container" class="qr-container" style="margin-top: 1rem;">
+                            <img id="qr-code-image" src="qr-code.png" alt="UBL Bank Payment QR Code" style="max-width: 300px;">
+                        </div>
+                    </details>
                 </div>
             </div>
 
@@ -397,11 +458,10 @@
     </footer>
 
     <script src="script.js"></script>
+    <!-- SafePay Integration Script -->
+    <script src="https://checkout.safepay.dev/checkout.js"></script>
     <div class="bg-glow bg-glow-2"></div>
     <div class="grid-overlay"></div>
-
-
-    <script src="script.js"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",

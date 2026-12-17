@@ -1,0 +1,30 @@
+{
+  "name": "carInspection-safepay",
+  "version": "1.0.0",
+  "description": "Car Inspection Website with SafePay Payment Integration",
+  "main": "safepay-backend.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node safepay-backend.js",
+    "start": "node safepay-backend.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "car-inspection",
+    "safepay",
+    "payment",
+    "vin"
+  ],
+  "author": "Danish Kaleem",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "axios": "^1.6.0",
+    "dotenv": "^16.3.1",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
