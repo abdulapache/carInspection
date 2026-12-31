@@ -42,7 +42,7 @@
         <div class="carousel-container">
             <div class="carousel">
                 <div class="carousel-slide fade">
-                    <img src="https://images.unsplash.com/photo-1552820728-8ac41f1ce891?w=1200&h=400&fit=crop" alt="Professional car inspection" class="carousel-image">
+                    <img src="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Professional car inspection" class="carousel-image">
                     <div class="carousel-caption">
                         <h3>Professional Car Inspection</h3>
                         <p>Comprehensive vehicle assessment with expert analysis</p>
@@ -50,7 +50,7 @@
                 </div>
 
                 <div class="carousel-slide fade">
-                    <img src="https://images.unsplash.com/photo-1486262715619-3417ca6ef29f?w=1200&h=400&fit=crop" alt="Quick and reliable service" class="carousel-image">
+                    <img src="https://plus.unsplash.com/premium_photo-1661917453663-0f7ea5b12227?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Quick and reliable service" class="carousel-image">
                     <div class="carousel-caption">
                         <h3>Quick & Reliable Service</h3>
                         <p>Results delivered in 20-30 minutes</p>
@@ -58,7 +58,7 @@
                 </div>
 
                 <div class="carousel-slide fade">
-                    <img src="https://images.unsplash.com/photo-1486311338996-ba00fad141d4?w=1200&h=400&fit=crop" alt="Trusted by hundreds" class="carousel-image">
+                    <img src="https://media.istockphoto.com/id/2280778317/photo/woman-comparing-vehicle-prices-on-laptop-at-outdoor-cafe.webp?a=1&b=1&s=612x612&w=0&k=20&c=kikbwrIljlzkLioLa87IsMBcz7YEEU8qxK2d1GsgOQw=" alt="Trusted by hundreds" class="carousel-image">
                     <div class="carousel-caption">
                         <h3>100% Customer Satisfaction</h3>
                         <p>Trusted by over 100+ satisfied customers</p>
@@ -66,7 +66,7 @@
                 </div>
 
                 <div class="carousel-slide fade">
-                    <img src="https://images.unsplash.com/photo-1517457373614-b7152f800fd1?w=1200&h=400&fit=crop" alt="Affordable pricing" class="carousel-image">
+                    <img src="https://media.istockphoto.com/id/1220305409/photo/car-service-manager-or-mechanic-uses-a-tablet-computer-with-a-futuristic-interactive.webp?a=1&b=1&s=612x612&w=0&k=20&c=TCHZNnRA6tMWATSpVmZHwKn5g6emfVwpFQ4Iuj2gy50=" alt="Affordable pricing" class="carousel-image">
                     <div class="carousel-caption">
                         <h3>Affordable Pricing</h3>
                         <p>Starting from just $6.50 per inspection</p>
@@ -149,7 +149,7 @@
                 <div class="step">
                     <div class="step-number">2</div>
                     <h3>Make Payment</h3>
-                    <p>Scan QR code or transfer to our bank account</p>
+                    <p>Pay securely through PayPal</p>
                 </div>
                 <div class="step">
                     <div class="step-number">3</div>
@@ -226,47 +226,28 @@
             </div>
             
             <div class="payment-container">
-                <!-- SafePay Payment Option -->
+                <!-- PayPal hosted checkout -->
                 <div class="payment-method">
-                    <h3>💳 Secure Payment with SafePay</h3>
-                    <div id="safepay-container" class="safepay-container">
-                        <p>Amount: <span id="safepay-amount">$6.50</span></p>
-                        <div id="safepay-button-container" style="margin: 1.5rem 0;">
-                            <!-- SafePay button will be inserted here -->
-                        </div>
-                        <p style="font-size: 0.9rem; color: #666; margin-top: 1rem;">
-                            ✓ Secure payment processing<br>
-                            ✓ Fast and reliable<br>
-                            ✓ No hidden fees
-                        </p>
-                    </div>
+                    <h3>💳 Pay securely with PayPal</h3>
+                    <p>Amount: <span id="paypal-amount">$6.50</span> USD</p>
+                    <a id="paypal-checkout-link" href="#" class="btn btn-primary btn-large">
+                        Continue to PayPal Checkout
+                    </a>
+                    <p style="font-size: 0.9rem; color: #666; margin-top: 1rem;">
+                        PayPal may offer debit or credit card payment at checkout, depending on availability for your account and location.
+                        After paying, send your VIN through WhatsApp so we can manually verify payment before processing your report.
+                    </p>
                 </div>
 
-                <div class="payment-method">
-                    <h3>💳 Bank Transfer Details (Alternative)</h3>
-                    <div id="bank-details" class="bank-info">
-                        <p><strong>Account Holder:</strong> Danish Kaleem</p>
-                        <p><strong>Bank Name:</strong> UBL</p>
-                        <p><strong>IBAN:</strong> PK94UNIL0109000420546865</p>
-                        <p><strong>Amount:</strong> <span id="payment-amount">$6.50</span></p>
-                    </div>
-                    <details style="margin-top: 1rem;">
-                        <summary style="cursor: pointer; color: #2563EB; font-weight: 600;">📱 Show QR Code</summary>
-                        <div id="qr-code-container" class="qr-container" style="margin-top: 1rem;">
-                            <img id="qr-code-image" src="qr-code.png" alt="UBL Bank Payment QR Code" style="max-width: 300px;">
-                        </div>
-                    </details>
-                </div>
             </div>
 
             <div class="payment-instructions">
-                <h3>✅ After Payment:</h3>
+                <h3>✅ After PayPal Checkout:</h3>
                 <ol>
-                    <li>Take a screenshot of your payment confirmation</li>
+                    <li>Keep your PayPal payment confirmation</li>
                     <li>Enter your VIN number below</li>
-                    <li>Send both via WhatsApp to +92 3122817816</li>
-                    <li>✓ Report delivered within 20-30 minutes</li>
-                    <li>✓ Review authentic - Professional verification included</li>
+                    <li>Send your VIN and confirmation via WhatsApp to +92 3122817816</li>
+                    <li>Your report will be processed after payment is verified</li>
                 </ol>
             </div>
 
@@ -337,7 +318,7 @@
                         <span class="faq-toggle">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p>We accept multiple payment methods: QR code and bank transfer. Payment is processed instantly and securely.</p>
+                        <p>Pay using PayPal hosted checkout. Debit or credit card options depend on availability for your account and location.</p>
                     </div>
                 </div>
 
@@ -394,7 +375,7 @@
                         <li><strong>Affordable Pricing:</strong> Starting at just $6.50</li>
                         <li><strong>Professional Inspectors:</strong> Certified and experienced</li>
                         <li><strong>Secure & Confidential:</strong> Your data is always protected</li>
-                        <li><strong>Easy Payment Options:</strong> QR code and bank transfer.</li>
+                        <li><strong>Easy Payment Options:</strong> PayPal hosted checkout.</li>
                         <li><strong>Multi-Country Support:</strong> USA (VIN) and UK (Registration)</li>
                     </ul>
 
@@ -458,8 +439,6 @@
     </footer>
 
     <script src="script.js"></script>
-    <!-- SafePay Integration Script -->
-    <script src="https://checkout.safepay.dev/checkout.js"></script>
     <div class="bg-glow bg-glow-2"></div>
     <div class="grid-overlay"></div>
     <script type="application/ld+json">
