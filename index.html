@@ -245,11 +245,11 @@
             </div>
 
             <div id="payment-confirmation" class="payment-confirmation" style="display:none;">
-                <h3>✅ Payment Step Completed</h3>
+                <h3>Payment</h3>
                 <p>Enter your VIN and send the payment confirmation to WhatsApp for manual verification.</p>
             </div>
 
-            <div id="vin-confirmation-section" class="vin-section" style="display:none;">
+            <div id="vin-confirmation-section" class="vin-section" style="display:block;">
                 <label for="vin-input"><strong>📝 Enter Your VIN Number:</strong></label>
                 <input type="text" id="vin-input" class="vin-input" maxlength="17"minlength="17" pattern="[A-HJ-NPR-Z0-9]{17}" placeholder="Enter VIN number" required>
                 <div class="whatsapp-contact">
@@ -262,28 +262,6 @@
             <button class="btn btn-secondary" onclick="goBackToPlans()">Back to Plans</button>
         </div>
     </section>
-
-    <!-- PayPal checkout modal -->
-    <div id="paypal-modal" class="paypal-modal" role="dialog" aria-modal="true" aria-labelledby="paypal-modal-title" style="display:none;">
-        <div class="paypal-modal-backdrop" data-close-paypal-modal></div>
-        <div class="paypal-modal-content">
-            <div class="paypal-modal-header">
-                <h3 id="paypal-modal-title">Complete PayPal Payment</h3>
-                <button type="button" class="paypal-modal-close" aria-label="Close payment window" data-close-paypal-modal>&times;</button>
-            </div>
-            <div class="paypal-modal-body">
-                <div class="paypal-modal-icon" aria-hidden="true">PayPal</div>
-                <p>PayPal's secure checkout opens in a separate PayPal window so it can protect your payment details.</p>
-                <button id="paypal-open-checkout" type="button" class="btn btn-primary btn-large">
-                    Open Secure PayPal Checkout
-                </button>
-            </div>
-            <div class="paypal-modal-actions">
-                <button type="button" class="btn btn-secondary" data-close-paypal-modal>Cancel</button>
-                <button id="paypal-payment-complete" type="button" class="btn btn-primary">I've Completed Payment</button>
-            </div>
-        </div>
-    </div>
 
     <!-- FAQ Section -->
     <section id="faq" class="faq">

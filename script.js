@@ -89,9 +89,8 @@ const whatsappNumber = "03122817816";
 
 function selectPricing(plan) {
   currentPlan = plan;
-  document.getElementById("payment-confirmation").style.display = "none";
-  document.getElementById("vin-confirmation-section").style.display = "none";
-  document.getElementById("vin-input").value = "";
+  document.getElementById("payment-confirmation").style.display = "block";
+  document.getElementById("vin-confirmation-section").style.display = "block";
 
   document.getElementById("payment-section").style.display = "block";
 
@@ -113,42 +112,16 @@ function selectPricing(plan) {
 }
 
 function openPayPalModal(paymentUrl) {
-  const modal = document.getElementById("paypal-modal");
-  document.getElementById("paypal-open-checkout").onclick = function() {
-    const width = Math.min(720, window.screen.width - 40);
-    const height = Math.min(760, window.screen.height - 40);
-    const left = Math.max(0, (window.screen.width - width) / 2);
-    const top = Math.max(0, (window.screen.height - height) / 2);
-    window.open(
-      paymentUrl,
-      "paypalCheckout",
-      `popup=yes,width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes`
-    );
-  };
-  modal.style.display = "block";
-  document.body.style.overflow = "hidden";
+  const width = Math.min(720, window.screen.width - 40);
+  const height = Math.min(760, window.screen.height - 40);
+  const left = Math.max(0, (window.screen.width - width) / 2);
+  const top = Math.max(0, (window.screen.height - height) / 2);
+  window.open(
+    paymentUrl,
+    "paypalCheckout",
+    `popup=yes,width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes`
+  );
 }
-
-function closePayPalModal(showPaymentConfirmation) {
-  document.getElementById("paypal-modal").style.display = "none";
-  document.body.style.overflow = "";
-
-  if (showPaymentConfirmation) {
-    document.getElementById("payment-confirmation").style.display = "block";
-    document.getElementById("vin-confirmation-section").style.display = "block";
-    document.getElementById("vin-input").focus();
-  }
-}
-
-document.querySelectorAll("[data-close-paypal-modal]").forEach(control => {
-  control.addEventListener("click", function() {
-    closePayPalModal(false);
-  });
-});
-
-document.getElementById("paypal-payment-complete").addEventListener("click", function() {
-  closePayPalModal(true);
-});
 
 function sendViaWhatsApp(plan) {
   const vin = document.getElementById("vin-input").value.trim();
