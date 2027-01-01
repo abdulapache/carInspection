@@ -26,7 +26,12 @@
             <div class="nav-brand">
                 <h1>🚗 AutoTrust Inspect</h1>
             </div>
-            <ul class="nav-menu">
+            <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="nav-menu">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#how-it-works">How It Works</a></li>
                 <li><a href="#pricing">Pricing</a></li>
@@ -226,46 +231,59 @@
             </div>
             
             <div class="payment-container">
-                <!-- PayPal hosted checkout -->
                 <div class="payment-method">
                     <h3>💳 Pay securely with PayPal</h3>
                     <p>Amount: <span id="paypal-amount">$6.50</span> USD</p>
-                    <a id="paypal-checkout-link" href="#" class="btn btn-primary btn-large">
-                        Continue to PayPal Checkout
-                    </a>
+                    <button id="paypal-checkout-button" type="button" class="btn btn-primary btn-large">
+                        Proceed to Payment
+                    </button>
                     <p style="font-size: 0.9rem; color: #666; margin-top: 1rem;">
                         PayPal may offer debit or credit card payment at checkout, depending on availability for your account and location.
-                        After paying, send your VIN through WhatsApp so we can manually verify payment before processing your report.
                     </p>
                 </div>
 
             </div>
 
-            <div class="payment-instructions">
-                <h3>✅ After PayPal Checkout:</h3>
-                <ol>
-                    <li>Keep your PayPal payment confirmation</li>
-                    <li>Enter your VIN number below</li>
-                    <li>Send your VIN and confirmation via WhatsApp to +92 3122817816</li>
-                    <li>Your report will be processed after payment is verified</li>
-                </ol>
+            <div id="payment-confirmation" class="payment-confirmation" style="display:none;">
+                <h3>✅ Payment Step Completed</h3>
+                <p>Enter your VIN and send the payment confirmation to WhatsApp for manual verification.</p>
             </div>
 
-            <!-- VIN Input -->
-            <div class="vin-section">
+            <div id="vin-confirmation-section" class="vin-section" style="display:none;">
                 <label for="vin-input"><strong>📝 Enter Your VIN Number:</strong></label>
                 <input type="text" id="vin-input" class="vin-input" maxlength="17"minlength="17" pattern="[A-HJ-NPR-Z0-9]{17}" placeholder="Enter VIN number" required>
-            </div>
-
-            <div class="whatsapp-contact">
-                <a id="whatsapp-link" href="#" class="btn btn-success btn-large" target="_blank">
-                    💬 I've Paid - Send Via WhatsApp
-                </a>
+                <div class="whatsapp-contact">
+                    <a id="whatsapp-link" href="#" class="btn btn-success btn-large" target="_blank" rel="noopener noreferrer">
+                        💬 I've Paid - Send Via WhatsApp
+                    </a>
+                </div>
             </div>
 
             <button class="btn btn-secondary" onclick="goBackToPlans()">Back to Plans</button>
         </div>
     </section>
+
+    <!-- PayPal checkout modal -->
+    <div id="paypal-modal" class="paypal-modal" role="dialog" aria-modal="true" aria-labelledby="paypal-modal-title" style="display:none;">
+        <div class="paypal-modal-backdrop" data-close-paypal-modal></div>
+        <div class="paypal-modal-content">
+            <div class="paypal-modal-header">
+                <h3 id="paypal-modal-title">Complete PayPal Payment</h3>
+                <button type="button" class="paypal-modal-close" aria-label="Close payment window" data-close-paypal-modal>&times;</button>
+            </div>
+            <div class="paypal-modal-body">
+                <div class="paypal-modal-icon" aria-hidden="true">PayPal</div>
+                <p>PayPal's secure checkout opens in a separate PayPal window so it can protect your payment details.</p>
+                <button id="paypal-open-checkout" type="button" class="btn btn-primary btn-large">
+                    Open Secure PayPal Checkout
+                </button>
+            </div>
+            <div class="paypal-modal-actions">
+                <button type="button" class="btn btn-secondary" data-close-paypal-modal>Cancel</button>
+                <button id="paypal-payment-complete" type="button" class="btn btn-primary">I've Completed Payment</button>
+            </div>
+        </div>
+    </div>
 
     <!-- FAQ Section -->
     <section id="faq" class="faq">

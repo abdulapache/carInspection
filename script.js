@@ -35,6 +35,25 @@ let carouselTimer = setInterval(() => {
 // Initialize carousel on page load
 document.addEventListener('DOMContentLoaded', function() {
   showSlides(currentSlideIndex);
+
+  const navToggle = document.querySelector(".nav-toggle");
+  const navMenu = document.getElementById("nav-menu");
+
+  if (navToggle && navMenu) {
+    navToggle.addEventListener("click", function() {
+      const isOpen = navMenu.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+      navToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+    });
+
+    navMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", function() {
+        navMenu.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.setAttribute("aria-label", "Open navigation menu");
+      });
+    });
+  }
 });
 
 // ========== PRICING MODAL FUNCTIONS ==========
@@ -64,108 +83,23 @@ const pricingPlans = {
 };
 
 let currentPlan = "single";
-const whatsappNumber = "03122817816"; // Your WhatsApp number
-
-function openPricingModal(plan) {
-  currentPlan = plan;
-  const modal = document.getElementById("pricingModal");
-  const planData = pricingPlans[plan];
-
-  // Update modal title and description
-  document.getElementById("modalTitle").textContent = planData.title;
-  document.getElementById("modalDesc").textContent = planData.desc;
-
-  // Update QR code with WhatsApp link
-  const qrData = encodeURIComponent(`Hi, I want to order ${planData.title.split(" - ")[0]}. My VIN is:`);
-  document.getElementById("qrCode").src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fwa.me%2F${whatsappNumber}%3Ftext%3D${qrData}`;
-
-  // Clear VIN input
-  document.getElementById("vinInput").value = "";
-
-  // Show modal
-  modal.classList.add("show");
-  document.body.style.overflow = "hidden";
-}
-
-function closePricingModal() {
-  const modal = document.getElementById("pricingModal");
-  modal.classList.remove("show");
-  document.body.style.overflow = "auto";
-}
-
-function switchTab(tabName) {
-  // Hide all tab contents
-  document.querySelectorAll(".tab-content").forEach(tab => {
-    tab.classList.remove("active");
-  });
-
-  // Remove active class from all buttons
-  document.querySelectorAll(".tab-btn").forEach(btn => {
-    btn.classList.remove("active");
-  });
-
-  // Show selected tab
-  document.getElementById(tabName + "-tab").classList.add("active");
-
-  // Add active class to clicked button
-  event.target.classList.add("active");
-}
-
-function sendToWhatsApp() {
-  const vinInput = document.getElementById("vinInput").value.trim();
-  const planData = pricingPlans[currentPlan];
-
-  if (!vinInput) {
-    alert("Please enter at least one VIN number");
-    return;
-  }
-
-  // Format message
-  let message = `Hi! I would like to order the ${planData.title.split(" - ")[0]} inspection plan.\n\n`;
-  message += `Price: ${planData.price}\n`;
-  message += `Number of cars: ${planData.cars}\n`;
-  message += `VIN(s): ${vinInput}\n\n`;
-  message += `I have made the payment. Please send me the inspection report(s).`;
-
-  // WhatsApp URL with pre-filled message
-  const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-
-  // Open WhatsApp
-  window.open(whatsappURL, "_blank");
-
-  // Close modal after sending
-  setTimeout(() => {
-    closePricingModal();
-  }, 500);
-}
-
-// Close modal when clicking outside
-window.onclick = function(event) {
-  const modal = document.getElementById("pricingModal");
-  if (event.target === modal) {
-    closePricingModal();
-  }
-};
+const whatsappNumber = "03122817816";
 
 // ========== PAYMENT SECTION FUNCTIONS ==========
 
 function selectPricing(plan) {
-  // Store the selected plan
   currentPlan = plan;
-  
-  // Hide pricing cards and show payment section
+  document.getElementById("payment-confirmation").style.display = "none";
+  document.getElementById("vin-confirmation-section").style.display = "none";
+  document.getElementById("vin-input").value = "";
+
   document.getElementById("payment-section").style.display = "block";
-  
-  // Update payment details
+
   const planData = pricingPlans[plan];
   document.getElementById("selected-plan-title").textContent = planData.title;
   document.getElementById("paypal-amount").textContent = planData.price;
-  document.getElementById("paypal-checkout-link").href = planData.paymentUrl;
-  document.getElementById("paypal-checkout-link").onclick = function(event) {
-    const vinInput = document.getElementById("vin-input");
-    if (!vinInput.reportValidity()) {
-      event.preventDefault();
-    }
+  document.getElementById("paypal-checkout-button").onclick = function() {
+    openPayPalModal(planData.paymentUrl);
   };
   
   // Setup WhatsApp link on button click
@@ -177,6 +111,44 @@ function selectPricing(plan) {
   // Scroll to payment section
   window.scrollTo({ top: document.getElementById("payment-section").offsetTop, behavior: "smooth" });
 }
+
+function openPayPalModal(paymentUrl) {
+  const modal = document.getElementById("paypal-modal");
+  document.getElementById("paypal-open-checkout").onclick = function() {
+    const width = Math.min(720, window.screen.width - 40);
+    const height = Math.min(760, window.screen.height - 40);
+    const left = Math.max(0, (window.screen.width - width) / 2);
+    const top = Math.max(0, (window.screen.height - height) / 2);
+    window.open(
+      paymentUrl,
+      "paypalCheckout",
+      `popup=yes,width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes`
+    );
+  };
+  modal.style.display = "block";
+  document.body.style.overflow = "hidden";
+}
+
+function closePayPalModal(showPaymentConfirmation) {
+  document.getElementById("paypal-modal").style.display = "none";
+  document.body.style.overflow = "";
+
+  if (showPaymentConfirmation) {
+    document.getElementById("payment-confirmation").style.display = "block";
+    document.getElementById("vin-confirmation-section").style.display = "block";
+    document.getElementById("vin-input").focus();
+  }
+}
+
+document.querySelectorAll("[data-close-paypal-modal]").forEach(control => {
+  control.addEventListener("click", function() {
+    closePayPalModal(false);
+  });
+});
+
+document.getElementById("paypal-payment-complete").addEventListener("click", function() {
+  closePayPalModal(true);
+});
 
 function sendViaWhatsApp(plan) {
   const vin = document.getElementById("vin-input").value.trim();
@@ -232,14 +204,4 @@ if (document.getElementById('contactForm')) {
         e.target.reset();
     });
 }
-
-// Close modal functionality for newer pricing modal
-window.addEventListener('load', function() {
-  const closeBtn = document.querySelector('.modal .close');
-  if (closeBtn) {
-    closeBtn.addEventListener('click', function() {
-      closePricingModal();
-    });
-  }
-});
 
